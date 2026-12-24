@@ -1,0 +1,12 @@
+pragma language_version 0.29;
+
+import CompactStandardLibrary;
+
+// Public: anyone can read the stored message.
+export ledger message: Opaque<"string">;
+
+// Replaces the stored message. disclose() marks the argument as deliberately
+// public, which the compiler requires before it can reach the ledger.
+export circuit storeMessage(newMessage: Opaque<"string">): [] {
+  message = disclose(newMessage);
+}
